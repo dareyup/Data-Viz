@@ -1,0 +1,351 @@
+EmployeeKey,EmployeeID,EmployeeName,StoreKey,Role,Department,HireDate,EmploymentStatus,_OutdatedStoreFlag
+1,EMP-00001,Ava Jackson,9,Customer Service Rep,Customer Service,2021-02-02,Active,False
+2,EMP-00002,Emma Scott,29,Senior Sales Associate,Sales Floor,2024-11-10,Active,False
+3,EMP-00003,Marcus Sanchez,23,Assistant Store Manager,Store Management,2019-07-01,Active,False
+4,EMP-00004,Ahmed Wilson,24,Stock Associate,Stockroom,2020-01-08,Active,False
+5,EMP-00005,John Lewis,19,Sales Associate,Sales Floor,2024-04-17,Active,False
+6,EMP-00006,Robert Smith,34,Customer Service Rep,Customer Service,2020-10-20,Active,False
+7,EMP-00007,Liam Young,34,Stock Associate,Stockroom,2020-11-22,Active,False
+8,EMP-00008,Fatima Miller,15,Stock Associate,Stockroom,2020-01-14,Active,False
+9,EMP-00009,Linda Moore,25,Customer Service Rep,Customer Service,2024-03-25,Active,False
+10,EMP-00010,Jordan Sanchez,16,Senior Sales Associate,Sales Floor,2022-12-02,Active,False
+11,EMP-00011,Michael Miller,5,Senior Sales Associate,Sales Floor,2024-05-15,Terminated,False
+12,EMP-00012,Natalie Wright,20,Cashier,Sales Floor,2022-05-24,Active,False
+13,EMP-00013,Jordan Ramirez,18,Cashier,Sales Floor,2020-09-13,Active,False
+14,EMP-00014,Patricia Miller,25,Senior Sales Associate,Sales Floor,2019-06-04,Active,False
+15,EMP-00015,David Thompson,20,Cashier,Sales Floor,2021-11-20,Active,False
+16,EMP-00016,Chloe Martin,3,Customer Service Rep,Customer Service,2020-11-01,Active,False
+17,EMP-00017,Marcus Garcia,23,Senior Sales Associate,Sales Floor,2023-08-07,Active,False
+18,EMP-00018,Ethan Allen,10,Senior Sales Associate,Sales Floor,2020-02-01,Active,False
+19,EMP-00019,Marcus Miller,33,Senior Sales Associate,Sales Floor,2020-02-18,Active,False
+20,EMP-00020,Nina Wright,11,Cashier,Sales Floor,2022-01-27,Active,False
+21,EMP-00021,James Martin,31,Senior Sales Associate,Sales Floor,2019-11-06,Active,False
+22,EMP-00022,Omar Green,12,Cashier,Sales Floor,2021-12-18,Active,False
+23,EMP-00023,Daniel Clark,8,Senior Sales Associate,Sales Floor,2020-02-20,Active,False
+24,EMP-00024,Elizabeth Johnson,22,Cashier,Sales Floor,2021-10-23,Active,False
+25,EMP-00025,Lucas Martinez,2,Cashier,Sales Floor,2024-07-02,Active,False
+26,EMP-00026,Daniel White,30,Assistant Store Manager,Store Management,2023-09-30,Active,False
+27,EMP-00027,Jordan Sanchez,2,Cashier,Sales Floor,2019-11-29,Active,False
+28,EMP-00028,Tyler Garcia,9,Sales Associate,Sales Floor,2020-05-14,Active,False
+29,EMP-00029,Carlos Taylor,3,Senior Sales Associate,Sales Floor,2019-12-18,Active,False
+30,EMP-00030,James Wilson,33,Stock Associate,Stockroom,2019-06-25,Active,False
+31,EMP-00031,Sofia King,31,Cashier,Sales Floor,2020-04-25,Active,False
+32,EMP-00032,Ava Johnson,22,Inventory Specialist,Stockroom,2020-04-04,Active,False
+33,EMP-00033,Olivia Allen,23,Senior Sales Associate,Sales Floor,2020-03-13,Active,False
+34,EMP-00034,Andre Torres,9,Customer Service Rep,Customer Service,2024-06-28,Active,False
+35,EMP-00035,Sofia Hernandez,20,Senior Sales Associate,Sales Floor,2022-12-24,Terminated,False
+36,EMP-00036,Liam Brown,32,Stock Associate,Stockroom,2022-02-20,Active,False
+37,EMP-00037,Michael Thomas,24,Inventory Specialist,Stockroom,2021-12-22,Active,False
+38,EMP-00038,Hannah Clark,19,Sales Associate,Sales Floor,2019-06-08,Active,False
+39,EMP-00039,Robert Perez,10,Senior Sales Associate,Sales Floor,2022-06-28,Active,False
+40,EMP-00040,Ethan Walker,8,Senior Sales Associate,Sales Floor,2021-04-25,Active,False
+41,EMP-00041,Amara Nguyen,21,Stock Associate,Stockroom,2021-08-06,Active,False
+42,EMP-00042,Liam Young,20,Customer Service Rep,Customer Service,2019-01-15,Active,False
+43,EMP-00043,Rachel White,11,Cashier,Sales Floor,2024-08-29,Active,False
+44,EMP-00044,Liam Young,9,Sales Associate,Sales Floor,2022-01-14,Active,False
+45,EMP-00045,Ethan Martinez,10,Customer Service Rep,Customer Service,2019-08-02,Active,False
+46,EMP-00046,Wei Thompson,27,Sales Associate,Sales Floor,2020-04-15,Active,False
+47,EMP-00047,Ava Davis,20,Inventory Specialist,Stockroom,2024-01-11,Active,False
+48,EMP-00048,Carlos Taylor,10,Sales Associate,Sales Floor,2023-09-20,Active,False
+49,EMP-00049,Noah Harris,12,Inventory Specialist,Stockroom,2019-09-29,Active,False
+50,EMP-00050,Hannah Lewis,30,Sales Associate,Sales Floor,2020-11-19,Active,False
+51,EMP-00051,Ethan King,5,Assistant Store Manager,Store Management,2021-06-19,Active,False
+52,EMP-00052,Ethan Davis,22,Senior Sales Associate,Sales Floor,2023-01-14,Active,False
+53,EMP-00053,Patricia Thomas,2,Stock Associate,Stockroom,2019-09-06,Active,False
+54,EMP-00054,Michael Wright,14,Senior Sales Associate,Sales Floor,2019-12-17,Active,False
+55,EMP-00055,Wei Smith,9,Cashier,Sales Floor,2022-05-14,Active,False
+56,EMP-00056,Grace Wright,9,Stock Associate,Stockroom,2020-08-24,Active,False
+57,EMP-00057,Wei Martin,15,Senior Sales Associate,Sales Floor,2024-09-30,Active,False
+58,EMP-00058,Priya Torres,23,Senior Sales Associate,Sales Floor,2024-04-28,Active,False
+59,EMP-00059,Grace Thomas,10,Stock Associate,Stockroom,2022-03-20,Active,False
+60,EMP-00060,Tyler Torres,33,Shift Lead,Store Management,2021-10-30,Active,False
+61,EMP-00061,Samantha Lopez,9,Customer Service Rep,Customer Service,2024-03-08,Active,False
+62,EMP-00062,Jennifer King,14,Cashier,Sales Floor,2020-07-05,Active,False
+63,EMP-00063,Ahmed Brown,33,Inventory Specialist,Stockroom,2019-03-06,Active,False
+64,EMP-00064,Tyler Perez,10,Cashier,Sales Floor,2022-06-24,Active,False
+65,EMP-00065,Michael Lopez,8,Cashier,Sales Floor,2023-08-12,Active,False
+66,EMP-00066,Mia White,27,Shift Lead,Store Management,2019-07-31,Active,False
+67,EMP-00067,Tyler Rodriguez,12,Customer Service Rep,Customer Service,2019-12-19,Active,False
+68,EMP-00068,Omar Harris,19,Senior Sales Associate,Sales Floor,2023-06-19,Active,False
+69,EMP-00069,Sofia Thomas,6,Cashier,Sales Floor,2022-08-17,Active,False
+70,EMP-00070,Amara Davis,35,Cashier,Sales Floor,2020-03-22,Active,False
+71,EMP-00071,Noah Perez,4,Cashier,Sales Floor,2022-01-04,Active,False
+72,EMP-00072,Fatima Miller,14,Shift Lead,Store Management,2022-08-31,Active,False
+73,EMP-00073,Linda Anderson,31,Stock Associate,Stockroom,2019-10-28,Active,False
+74,EMP-00074,Liam Clark,17,Stock Associate,Stockroom,2022-02-01,Active,False
+75,EMP-00075,Liam Martinez,30,Stock Associate,Stockroom,2021-08-27,Active,False
+76,EMP-00076,Natalie Wilson,32,Cashier,Sales Floor,2024-06-01,Active,True
+77,EMP-00077,Carlos Davis,35,Assistant Store Manager,Store Management,2024-08-10,Active,False
+78,EMP-00078,Fatima Young,11,Inventory Specialist,Stockroom,2021-08-05,Active,False
+79,EMP-00079,Emma Brown,8,Cashier,Sales Floor,2019-03-27,Active,False
+80,EMP-00080,David Wilson,8,Shift Lead,Store Management,2020-01-22,Active,False
+81,EMP-00081,Rachel Thompson,35,Sales Associate,Sales Floor,2024-12-10,Active,False
+82,EMP-00082,Isabella Anderson,16,Stock Associate,Stockroom,2022-08-11,Active,False
+83,EMP-00083,Patricia Miller,31,Senior Sales Associate,Sales Floor,2022-10-02,Active,False
+84,EMP-00084,Daniel Miller,15,Senior Sales Associate,Sales Floor,2023-10-16,Active,False
+85,EMP-00085,Emma Miller,6,Stock Associate,Stockroom,2021-09-13,Active,False
+86,EMP-00086,Grace Sanchez,10,Assistant Store Manager,Store Management,2022-02-22,Active,False
+87,EMP-00087,Linda Garcia,35,Sales Associate,Sales Floor,2022-06-07,Active,False
+88,EMP-00088,Noah Williams,20,Inventory Specialist,Stockroom,2022-01-05,Active,False
+89,EMP-00089,Linda Perez,32,Sales Associate,Sales Floor,2019-12-18,Active,False
+90,EMP-00090,James Walker,6,Assistant Store Manager,Store Management,2023-05-02,Active,False
+91,EMP-00091,Hannah Miller,24,Inventory Specialist,Stockroom,2023-01-29,Active,False
+92,EMP-00092,Linda Lewis,26,Customer Service Rep,Customer Service,2024-05-11,Active,False
+93,EMP-00093,Andre Nguyen,3,Inventory Specialist,Stockroom,2024-08-08,Active,False
+94,EMP-00094,Priya Thompson,1,Assistant Store Manager,Store Management,2023-11-30,Active,False
+95,EMP-00095,Nina Robinson,21,Senior Sales Associate,Sales Floor,2020-09-22,Active,False
+96,EMP-00096,Ethan Thompson,25,Sales Associate,Sales Floor,2022-03-07,Active,False
+97,EMP-00097,Jennifer Nguyen,26,Assistant Store Manager,Store Management,2022-03-19,Active,False
+98,EMP-00098,Natalie Green,11,Stock Associate,Stockroom,2021-06-20,Active,False
+99,EMP-00099,Elizabeth Lewis,21,Stock Associate,Stockroom,2022-04-22,Active,False
+100,EMP-00100,Natalie Martin,23,Cashier,Sales Floor,2022-05-17,Active,False
+101,EMP-00101,Elizabeth Brown,21,Assistant Store Manager,Store Management,2021-02-19,Active,False
+102,EMP-00102,Ethan Miller,32,Senior Sales Associate,Sales Floor,2019-10-22,Active,False
+103,EMP-00103,Maria Lewis,10,Stock Associate,Stockroom,2023-03-31,Active,False
+104,EMP-00104,Mia Clark,1,Sales Associate,Sales Floor,2021-11-20,Active,False
+105,EMP-00105,Andre Miller,28,Cashier,Sales Floor,2020-04-14,Terminated,False
+106,EMP-00106,Linda Scott,17,Sales Associate,Sales Floor,2022-11-24,Terminated,False
+107,EMP-00107,John Lopez,25,Cashier,Sales Floor,2024-06-11,Active,False
+108,EMP-00108,John Rodriguez,17,Customer Service Rep,Customer Service,2020-09-19,Active,False
+109,EMP-00109,Hannah Hernandez,5,Assistant Store Manager,Store Management,2020-07-25,Active,False
+110,EMP-00110,Rachel Martinez,17,Senior Sales Associate,Sales Floor,2023-09-01,Active,False
+111,EMP-00111,Patricia King,5,Customer Service Rep,Customer Service,2020-12-03,Active,False
+112,EMP-00112,Samantha Ramirez,21,Senior Sales Associate,Sales Floor,2022-10-29,Active,False
+113,EMP-00113,Mia Hill,13,Sales Associate,Sales Floor,2022-10-29,Active,False
+114,EMP-00114,Elizabeth Johnson,18,Senior Sales Associate,Sales Floor,2022-06-20,Active,False
+115,EMP-00115,Samantha Martin,33,Stock Associate,Stockroom,2020-11-09,Active,False
+116,EMP-00116,Fatima Miller,34,Senior Sales Associate,Sales Floor,2024-06-20,Active,False
+117,EMP-00117,James Smith,15,Cashier,Sales Floor,2024-02-11,Active,False
+118,EMP-00118,Fatima Taylor,6,Senior Sales Associate,Sales Floor,2022-01-15,Active,False
+119,EMP-00119,Samantha Harris,31,Sales Associate,Sales Floor,2020-10-27,Active,False
+120,EMP-00120,John Martinez,12,Senior Sales Associate,Sales Floor,2024-11-12,Active,False
+121,EMP-00121,Samantha Young,35,Shift Lead,Store Management,2024-03-22,Active,False
+122,EMP-00122,Wei Lopez,3,Stock Associate,Stockroom,2021-09-03,Active,False
+123,EMP-00123,Maria Williams,10,Store Manager,Store Management,2024-07-29,Active,False
+124,EMP-00124,Omar Martin,9,Cashier,Sales Floor,2024-05-13,Active,False
+125,EMP-00125,Ahmed King,13,Cashier,Sales Floor,2019-10-19,Active,True
+126,EMP-00126,John Jackson,23,Cashier,Sales Floor,2019-07-11,Active,False
+127,EMP-00127,Diego Young,26,Stock Associate,Stockroom,2019-08-31,Active,True
+128,EMP-00128,Elizabeth Harris,21,Sales Associate,Sales Floor,2024-05-29,Active,False
+129,EMP-00129,Ava White,9,Store Manager,Store Management,2019-09-23,Active,False
+130,EMP-00130,Robert White,25,Sales Associate,Sales Floor,2022-05-07,Active,False
+131,EMP-00131,Rachel Johnson,6,Cashier,Sales Floor,2020-12-19,Active,False
+132,EMP-00132,Elizabeth Scott,4,Shift Lead,Store Management,2023-09-27,Terminated,False
+133,EMP-00133,Maria Clark,1,Assistant Store Manager,Store Management,2021-09-12,Active,False
+134,EMP-00134,Ava Nguyen,29,Customer Service Rep,Customer Service,2022-05-26,Active,False
+135,EMP-00135,Sofia Wilson,32,Sales Associate,Sales Floor,2023-08-06,Active,False
+136,EMP-00136,James Lewis,34,Senior Sales Associate,Sales Floor,2021-01-09,Active,False
+137,EMP-00137,Ethan Allen,23,Inventory Specialist,Stockroom,2021-09-15,Active,False
+138,EMP-00138,Chloe Ramirez,12,Senior Sales Associate,Sales Floor,2020-05-01,Active,False
+139,EMP-00139,Natalie White,14,Cashier,Sales Floor,2022-11-16,Active,False
+140,EMP-00140,Jordan Johnson,28,Store Manager,Store Management,2020-02-24,Active,False
+141,EMP-00141,Patricia Wright,6,Senior Sales Associate,Sales Floor,2021-03-16,Active,False
+142,EMP-00142,Marcus Ramirez,35,Inventory Specialist,Stockroom,2024-08-13,Active,False
+143,EMP-00143,Liam Thomas,17,Cashier,Sales Floor,2021-01-18,Active,False
+144,EMP-00144,David Clark,6,Customer Service Rep,Customer Service,2021-05-03,Active,False
+145,EMP-00145,Samantha Harris,7,Inventory Specialist,Stockroom,2019-06-12,Active,False
+146,EMP-00146,John Taylor,15,Customer Service Rep,Customer Service,2020-04-25,Active,False
+147,EMP-00147,Diego King,27,Cashier,Sales Floor,2023-02-13,Active,False
+148,EMP-00148,Mia Harris,26,Inventory Specialist,Stockroom,2021-03-03,Active,False
+149,EMP-00149,Andre Moore,13,Customer Service Rep,Customer Service,2022-01-12,Active,False
+150,EMP-00150,Amara Clark,31,Store Manager,Store Management,2023-02-02,Active,False
+151,EMP-00151,Linda Lewis,11,Cashier,Sales Floor,2022-01-13,Active,False
+152,EMP-00152,John Martinez,22,Cashier,Sales Floor,2020-12-14,Active,False
+153,EMP-00153,Maria Miller,12,Cashier,Sales Floor,2024-01-15,Active,False
+154,EMP-00154,Wei Nguyen,20,Customer Service Rep,Customer Service,2023-05-03,Active,False
+155,EMP-00155,James Martin,13,Assistant Store Manager,Store Management,2019-09-15,Active,False
+156,EMP-00156,Jordan Martin,2,Assistant Store Manager,Store Management,2023-10-21,Active,True
+157,EMP-00157,Patricia Hill,11,Customer Service Rep,Customer Service,2019-12-05,Active,False
+158,EMP-00158,James Thomas,17,Cashier,Sales Floor,2019-05-18,Active,True
+159,EMP-00159,Maria Thomas,6,Cashier,Sales Floor,2024-05-02,Active,False
+160,EMP-00160,Jennifer Jackson,5,Assistant Store Manager,Store Management,2022-10-05,Active,False
+161,EMP-00161,Jordan Thompson,2,Cashier,Sales Floor,2024-07-11,Active,False
+162,EMP-00162,Emma Nguyen,9,Shift Lead,Store Management,2022-08-27,Active,False
+163,EMP-00163,Fatima Lee,29,Store Manager,Store Management,2020-05-30,Active,False
+164,EMP-00164,Michael Green,14,Assistant Store Manager,Store Management,2023-07-12,Active,False
+165,EMP-00165,Jennifer Jackson,1,Cashier,Sales Floor,2022-10-09,Active,False
+166,EMP-00166,Fatima Brown,19,Senior Sales Associate,Sales Floor,2023-07-28,Active,False
+167,EMP-00167,Noah Perez,16,Senior Sales Associate,Sales Floor,2021-06-21,Active,False
+168,EMP-00168,John Nguyen,1,Senior Sales Associate,Sales Floor,2022-01-04,Active,False
+169,EMP-00169,Jordan Harris,15,Sales Associate,Sales Floor,2023-06-10,Active,True
+170,EMP-00170,Nina Allen,17,Sales Associate,Sales Floor,2020-07-12,Active,False
+171,EMP-00171,Samantha Brown,9,Sales Associate,Sales Floor,2022-06-20,Active,False
+172,EMP-00172,Ahmed Taylor,31,Cashier,Sales Floor,2020-12-11,Active,False
+173,EMP-00173,Daniel King,34,Sales Associate,Sales Floor,2024-09-19,Active,False
+174,EMP-00174,Diego Jackson,6,Sales Associate,Sales Floor,2023-08-12,Active,False
+175,EMP-00175,Samantha Scott,9,Inventory Specialist,Stockroom,2023-09-28,Active,False
+176,EMP-00176,Nina White,6,Cashier,Sales Floor,2024-06-01,Active,False
+177,EMP-00177,Elizabeth Green,32,Senior Sales Associate,Sales Floor,2019-11-22,Active,False
+178,EMP-00178,Lucas Torres,23,Store Manager,Store Management,2020-10-14,Active,False
+179,EMP-00179,Sofia Lopez,34,Cashier,Sales Floor,2023-10-25,Active,False
+180,EMP-00180,Hannah Smith,16,Customer Service Rep,Customer Service,2021-09-10,Active,False
+181,EMP-00181,Tyler Thomas,3,Sales Associate,Sales Floor,2021-02-16,Active,False
+182,EMP-00182,Emma Sanchez,5,Sales Associate,Sales Floor,2023-06-13,Active,False
+183,EMP-00183,Robert Robinson,23,Sales Associate,Sales Floor,2022-11-18,Active,False
+184,EMP-00184,Rachel White,7,Cashier,Sales Floor,2023-12-14,Active,False
+185,EMP-00185,Hannah Perez,17,Senior Sales Associate,Sales Floor,2019-01-09,Active,False
+186,EMP-00186,Marcus King,23,Cashier,Sales Floor,2020-08-09,Active,True
+187,EMP-00187,Samantha King,11,Assistant Store Manager,Store Management,2024-08-10,Active,False
+188,EMP-00188,Maria Ramirez,7,Cashier,Sales Floor,2023-05-06,Active,False
+189,EMP-00189,Priya Nguyen,2,Inventory Specialist,Stockroom,2024-02-21,Active,False
+190,EMP-00190,Isabella Martin,18,Sales Associate,Sales Floor,2021-02-04,Active,False
+191,EMP-00191,Fatima Thompson,19,Inventory Specialist,Stockroom,2021-11-25,Terminated,False
+192,EMP-00192,Isabella White,32,Cashier,Sales Floor,2020-03-05,Active,False
+193,EMP-00193,Patricia Taylor,30,Stock Associate,Stockroom,2019-08-08,Active,False
+194,EMP-00194,Samantha Anderson,13,Senior Sales Associate,Sales Floor,2019-12-02,Active,False
+195,EMP-00195,Isabella Thompson,25,Customer Service Rep,Customer Service,2019-04-23,Active,False
+196,EMP-00196,Ahmed Lopez,30,Senior Sales Associate,Sales Floor,2022-11-08,Active,False
+197,EMP-00197,Andre King,21,Cashier,Sales Floor,2020-05-20,Active,False
+198,EMP-00198,Hannah Young,17,Senior Sales Associate,Sales Floor,2024-10-03,Active,False
+199,EMP-00199,Patricia Garcia,23,Senior Sales Associate,Sales Floor,2022-10-10,Active,False
+200,EMP-00200,Tyler Clark,9,Inventory Specialist,Stockroom,2021-08-20,Active,False
+201,EMP-00201,Carlos Robinson,34,Cashier,Sales Floor,2021-01-23,Active,False
+202,EMP-00202,Priya Rodriguez,28,Inventory Specialist,Stockroom,2023-08-26,Active,False
+203,EMP-00203,Jennifer King,10,Cashier,Sales Floor,2023-03-17,Active,False
+204,EMP-00204,Liam White,14,Assistant Store Manager,Store Management,2019-04-28,Active,False
+205,EMP-00205,Olivia Lewis,18,Customer Service Rep,Customer Service,2021-05-22,Active,False
+206,EMP-00206,Priya Garcia,28,Senior Sales Associate,Sales Floor,2022-09-22,Active,False
+207,EMP-00207,Marcus Perez,1,Senior Sales Associate,Sales Floor,2019-09-23,Active,False
+208,EMP-00208,Andre Ramirez,28,Stock Associate,Stockroom,2024-01-28,Active,False
+209,EMP-00209,Tyler Robinson,27,Inventory Specialist,Stockroom,2022-04-16,Active,False
+210,EMP-00210,James Brown,2,Sales Associate,Sales Floor,2023-05-27,Active,False
+211,EMP-00211,Amara Harris,11,Cashier,Sales Floor,2024-07-28,Active,False
+212,EMP-00212,Rachel Wilson,29,Shift Lead,Store Management,2024-05-02,Active,False
+213,EMP-00213,Jennifer Ramirez,22,Sales Associate,Sales Floor,2019-12-11,Active,False
+214,EMP-00214,Robert Miller,8,Sales Associate,Sales Floor,2023-07-08,Active,False
+215,EMP-00215,Fatima Allen,28,Inventory Specialist,Stockroom,2020-01-29,Active,False
+216,EMP-00216,Samantha Hernandez,22,Cashier,Sales Floor,2022-09-17,Active,False
+217,EMP-00217,Olivia Hernandez,6,Sales Associate,Sales Floor,2022-11-14,Active,False
+218,EMP-00218,Tyler Martin,3,Stock Associate,Stockroom,2024-08-19,Active,False
+219,EMP-00219,Ethan Lopez,22,Customer Service Rep,Customer Service,2021-05-30,Active,False
+220,EMP-00220,Mia Lewis,2,Assistant Store Manager,Store Management,2020-03-16,Active,False
+221,EMP-00221,Linda Hill,16,Cashier,Sales Floor,2023-10-30,Active,False
+222,EMP-00222,Tyler Jackson,10,Shift Lead,Store Management,2021-11-25,Active,False
+223,EMP-00223,Linda Miller,12,Senior Sales Associate,Sales Floor,2021-05-13,Active,False
+224,EMP-00224,Rachel Williams,24,Cashier,Sales Floor,2020-09-09,Active,False
+225,EMP-00225,James Thomas,26,Senior Sales Associate,Sales Floor,2020-02-20,Active,False
+226,EMP-00226,Ethan Nguyen,30,Stock Associate,Stockroom,2021-10-04,Active,False
+227,EMP-00227,Michael White,12,Store Manager,Store Management,2020-06-04,Active,False
+228,EMP-00228,Chloe Moore,23,Sales Associate,Sales Floor,2022-11-14,Active,True
+229,EMP-00229,Tyler Ramirez,30,Senior Sales Associate,Sales Floor,2020-05-19,Active,False
+230,EMP-00230,Kevin Davis,11,Senior Sales Associate,Sales Floor,2022-04-13,Active,False
+231,EMP-00231,Priya Jackson,5,Senior Sales Associate,Sales Floor,2019-10-30,Active,False
+232,EMP-00232,Nina Johnson,6,Senior Sales Associate,Sales Floor,2022-09-28,Active,False
+233,EMP-00233,Emma Green,8,Senior Sales Associate,Sales Floor,2019-03-19,Active,False
+234,EMP-00234,Daniel Williams,5,Store Manager,Store Management,2019-06-04,Active,False
+235,EMP-00235,Marcus King,32,Cashier,Sales Floor,2019-10-26,Active,True
+236,EMP-00236,Daniel Martinez,27,Senior Sales Associate,Sales Floor,2023-10-10,Active,False
+237,EMP-00237,John Brown,12,Senior Sales Associate,Sales Floor,2020-02-23,Active,False
+238,EMP-00238,Ahmed Thomas,33,Cashier,Sales Floor,2020-04-08,Active,False
+239,EMP-00239,Ethan Hill,5,Senior Sales Associate,Sales Floor,2021-07-01,Active,False
+240,EMP-00240,David Hernandez,13,Sales Associate,Sales Floor,2020-11-08,Active,False
+241,EMP-00241,Tyler Harris,34,Cashier,Sales Floor,2021-06-18,Active,False
+242,EMP-00242,Chloe Hernandez,15,Senior Sales Associate,Sales Floor,2019-12-12,Active,False
+243,EMP-00243,Lucas Williams,34,Cashier,Sales Floor,2022-07-15,Active,False
+244,EMP-00244,Patricia Harris,17,Sales Associate,Sales Floor,2021-11-20,Active,False
+245,EMP-00245,Amara Nguyen,2,Customer Service Rep,Customer Service,2019-05-06,Active,False
+246,EMP-00246,Maria King,24,Sales Associate,Sales Floor,2022-07-11,Active,False
+247,EMP-00247,Ahmed Thompson,7,Senior Sales Associate,Sales Floor,2022-09-21,Active,False
+248,EMP-00248,John Miller,35,Cashier,Sales Floor,2021-09-30,Active,False
+249,EMP-00249,Mia Wilson,15,Sales Associate,Sales Floor,2021-04-16,Active,False
+250,EMP-00250,Liam Thomas,13,Inventory Specialist,Stockroom,2021-09-21,Active,False
+251,EMP-00251,Lucas Ramirez,1,Cashier,Sales Floor,2022-08-15,Active,False
+252,EMP-00252,Rachel Martin,4,Senior Sales Associate,Sales Floor,2023-07-05,Active,False
+253,EMP-00253,Daniel Smith,15,Senior Sales Associate,Sales Floor,2019-05-13,Active,False
+254,EMP-00254,Diego Johnson,8,Senior Sales Associate,Sales Floor,2022-11-20,Active,False
+255,EMP-00255,Ahmed Miller,11,Senior Sales Associate,Sales Floor,2022-10-06,Active,False
+256,EMP-00256,Fatima Hill,19,Cashier,Sales Floor,2021-01-07,Active,False
+257,EMP-00257,Natalie Wright,19,Store Manager,Store Management,2019-07-08,Active,False
+258,EMP-00258,Omar Allen,26,Sales Associate,Sales Floor,2021-11-03,Active,False
+259,EMP-00259,Lucas Garcia,19,Senior Sales Associate,Sales Floor,2024-04-26,Active,False
+260,EMP-00260,Fatima Martin,17,Sales Associate,Sales Floor,2021-02-25,Active,False
+261,EMP-00261,David Perez,16,Assistant Store Manager,Store Management,2024-06-29,Active,False
+262,EMP-00262,Carlos White,20,Cashier,Sales Floor,2023-01-25,Active,False
+263,EMP-00263,David Robinson,26,Stock Associate,Stockroom,2021-02-09,Active,False
+264,EMP-00264,Andre Torres,3,Inventory Specialist,Stockroom,2021-03-10,Terminated,False
+265,EMP-00265,Tyler Moore,17,Stock Associate,Stockroom,2022-05-05,Active,False
+266,EMP-00266,Ahmed Hill,9,Cashier,Sales Floor,2024-11-08,Active,False
+267,EMP-00267,Olivia Walker,18,Customer Service Rep,Customer Service,2024-11-13,Active,False
+268,EMP-00268,Marcus Harris,29,Senior Sales Associate,Sales Floor,2024-01-08,Active,False
+269,EMP-00269,Priya Green,25,Senior Sales Associate,Sales Floor,2023-12-17,Active,False
+270,EMP-00270,Isabella Johnson,8,Store Manager,Store Management,2022-06-07,Active,False
+271,EMP-00271,Priya Perez,17,Senior Sales Associate,Sales Floor,2022-11-03,Active,False
+272,EMP-00272,Amara Perez,2,Inventory Specialist,Stockroom,2024-01-24,Active,False
+273,EMP-00273,Marcus Torres,26,Stock Associate,Stockroom,2023-12-28,Active,False
+274,EMP-00274,Kevin Davis,12,Senior Sales Associate,Sales Floor,2023-01-12,Terminated,False
+275,EMP-00275,Nina Hill,28,Senior Sales Associate,Sales Floor,2023-07-08,Active,True
+276,EMP-00276,Elizabeth Smith,19,Sales Associate,Sales Floor,2021-02-02,Active,False
+277,EMP-00277,Olivia Brown,15,Cashier,Sales Floor,2019-06-21,Active,False
+278,EMP-00278,Daniel Moore,31,Senior Sales Associate,Sales Floor,2021-12-25,Active,False
+279,EMP-00279,Jennifer Harris,15,Senior Sales Associate,Sales Floor,2022-10-13,Active,True
+280,EMP-00280,Lucas Green,30,Stock Associate,Stockroom,2024-02-09,Active,False
+281,EMP-00281,Omar Rodriguez,25,Assistant Store Manager,Store Management,2019-05-16,Active,False
+282,EMP-00282,Linda Rodriguez,1,Sales Associate,Sales Floor,2019-09-23,Active,False
+283,EMP-00283,Ahmed Jackson,11,Sales Associate,Sales Floor,2019-09-11,Active,False
+284,EMP-00284,Omar Taylor,25,Senior Sales Associate,Sales Floor,2023-07-14,Active,False
+285,EMP-00285,Andre Jackson,6,Inventory Specialist,Stockroom,2022-12-22,Active,False
+286,EMP-00286,Michael Jackson,33,Sales Associate,Sales Floor,2020-10-01,Active,False
+287,EMP-00287,Hannah Allen,23,Cashier,Sales Floor,2022-11-02,Active,False
+288,EMP-00288,Sofia Harris,33,Sales Associate,Sales Floor,2021-08-20,Active,False
+289,EMP-00289,Omar Wright,13,Senior Sales Associate,Sales Floor,2023-04-20,Active,False
+290,EMP-00290,Daniel Jackson,12,Customer Service Rep,Customer Service,2019-11-04,Active,False
+291,EMP-00291,Noah White,34,Customer Service Rep,Customer Service,2020-07-05,Active,False
+292,EMP-00292,Samantha King,24,Senior Sales Associate,Sales Floor,2022-01-04,Active,False
+293,EMP-00293,David Ramirez,17,Senior Sales Associate,Sales Floor,2024-02-01,Active,False
+294,EMP-00294,Ahmed Sanchez,22,Shift Lead,Store Management,2023-05-09,Terminated,False
+295,EMP-00295,Amara Thompson,9,Senior Sales Associate,Sales Floor,2022-09-15,Active,False
+296,EMP-00296,Emma Hernandez,15,Sales Associate,Sales Floor,2021-05-05,Active,False
+297,EMP-00297,Lucas Harris,15,Inventory Specialist,Stockroom,2019-07-14,Active,False
+298,EMP-00298,Maria Green,28,Cashier,Sales Floor,2021-09-28,Active,False
+299,EMP-00299,Kevin Perez,30,Senior Sales Associate,Sales Floor,2024-06-24,Active,False
+300,EMP-00300,Lucas Wright,28,Inventory Specialist,Stockroom,2022-08-23,Terminated,False
+301,EMP-00301,Nina Ramirez,6,Stock Associate,Stockroom,2019-10-07,Active,False
+302,EMP-00302,Elizabeth Scott,16,Stock Associate,Stockroom,2019-03-25,Active,False
+303,EMP-00303,Samantha Rodriguez,18,Senior Sales Associate,Sales Floor,2021-12-14,Terminated,False
+304,EMP-00304,Nina Lopez,19,Stock Associate,Stockroom,2021-12-30,Active,False
+305,EMP-00305,Amara Perez,12,Customer Service Rep,Customer Service,2022-12-06,Terminated,True
+306,EMP-00306,James Perez,33,Inventory Specialist,Stockroom,2020-11-14,Active,False
+307,EMP-00307,Omar Davis,24,Sales Associate,Sales Floor,2021-01-07,Active,False
+308,EMP-00308,Daniel Green,8,Senior Sales Associate,Sales Floor,2022-11-29,Active,False
+309,EMP-00309,Samantha Davis,29,Senior Sales Associate,Sales Floor,2021-10-30,Active,False
+310,EMP-00310,Kevin Green,24,Senior Sales Associate,Sales Floor,2022-08-04,Active,False
+311,EMP-00311,Emma Lee,3,Inventory Specialist,Stockroom,2023-08-04,Active,False
+312,EMP-00312,Diego Harris,4,Sales Associate,Sales Floor,2020-07-15,Active,False
+313,EMP-00313,Priya Hill,9,Cashier,Sales Floor,2024-01-31,Terminated,False
+314,EMP-00314,Robert Scott,19,Senior Sales Associate,Sales Floor,2019-12-21,Active,False
+315,EMP-00315,Kevin Lee,7,Stock Associate,Stockroom,2019-03-11,Active,False
+316,EMP-00316,Daniel Williams,6,Senior Sales Associate,Sales Floor,2024-05-03,Active,True
+317,EMP-00317,Omar Johnson,13,Store Manager,Store Management,2024-01-16,Active,False
+318,EMP-00318,Natalie Clark,28,Store Manager,Store Management,2024-03-19,Active,False
+319,EMP-00319,Maria Garcia,14,Stock Associate,Stockroom,2021-12-20,Active,False
+320,EMP-00320,Grace Johnson,19,Senior Sales Associate,Sales Floor,2019-11-30,Active,False
+321,EMP-00321,Robert Davis,3,Cashier,Sales Floor,2023-06-12,Active,False
+322,EMP-00322,Robert Clark,2,Senior Sales Associate,Sales Floor,2024-03-17,Active,False
+323,EMP-00323,Fatima Martin,31,Senior Sales Associate,Sales Floor,2022-03-28,Active,False
+324,EMP-00324,Robert King,25,Cashier,Sales Floor,2024-11-10,Active,False
+325,EMP-00325,Natalie Wilson,28,Inventory Specialist,Stockroom,2022-03-10,Active,False
+326,EMP-00326,Priya Thompson,16,Shift Lead,Store Management,2022-03-17,Active,False
+327,EMP-00327,David Ramirez,16,Cashier,Sales Floor,2024-03-30,Active,False
+328,EMP-00328,Elizabeth Rodriguez,31,Cashier,Sales Floor,2023-12-19,Active,False
+329,EMP-00329,Jordan Moore,26,Customer Service Rep,Customer Service,2024-09-01,Terminated,False
+330,EMP-00330,Diego Green,3,Cashier,Sales Floor,2024-06-12,Active,False
+331,EMP-00331,Chloe Ramirez,21,Customer Service Rep,Customer Service,2022-02-15,Active,False
+332,EMP-00332,Emma Harris,12,Cashier,Sales Floor,2023-01-19,Terminated,False
+333,EMP-00333,Marcus King,19,Stock Associate,Stockroom,2020-01-28,Active,False
+334,EMP-00334,Lucas Harris,10,Sales Associate,Sales Floor,2023-03-27,Active,False
+335,EMP-00335,Tyler Lewis,1,Cashier,Sales Floor,2024-11-08,Active,False
+336,EMP-00336,Kevin Brown,8,Sales Associate,Sales Floor,2023-04-09,Active,False
+337,EMP-00337,John Martinez,25,Senior Sales Associate,Sales Floor,2023-01-30,Active,False
+338,EMP-00338,Hannah Thomas,25,Shift Lead,Store Management,2019-04-19,Active,False
+339,EMP-00339,Patricia Thomas,24,Assistant Store Manager,Store Management,2024-07-23,Active,False
+340,EMP-00340,Grace Davis,19,Sales Associate,Sales Floor,2022-01-08,Active,False
+341,EMP-00341,Andre Smith,5,Customer Service Rep,Customer Service,2023-11-21,Active,False
+342,EMP-00342,Olivia Anderson,28,Sales Associate,Sales Floor,2020-10-22,Active,True
+343,EMP-00343,Natalie Young,8,Sales Associate,Sales Floor,2023-08-17,Active,False
+344,EMP-00344,Carlos King,20,Senior Sales Associate,Sales Floor,2023-07-12,Active,False
+345,EMP-00345,Ethan Taylor,3,Cashier,Sales Floor,2022-12-04,Active,False
+346,EMP-00346,Daniel Taylor,18,Assistant Store Manager,Store Management,2024-11-02,Active,False
+347,EMP-00347,Isabella Hill,35,Senior Sales Associate,Sales Floor,2022-10-25,Active,False
+348,EMP-00348,Chloe Garcia,21,Senior Sales Associate,Sales Floor,2023-10-22,Terminated,False
+349,EMP-00349,Olivia Scott,17,Shift Lead,Store Management,2021-07-12,Active,False
+350,EMP-00350,Wei Smith,14,Store Manager,Store Management,2024-06-21,Active,False
