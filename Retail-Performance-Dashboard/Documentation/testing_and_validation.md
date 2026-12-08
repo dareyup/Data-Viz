@@ -3,285 +3,444 @@
 
 ## 1. Overview
 
-Testing and validation were performed throughout the development of the Retail Performance & Management Intelligence Dashboard to ensure data accuracy, model integrity, calculation reliability, and consistent report behaviour.
+This document records the data validation, quality checks, and testing procedures performed during development of the Retail Performance & Management Intelligence Dashboard.
 
-The validation approach covers the complete BI development process, from raw data ingestion and Power Query transformations through to DAX calculations, report interactions, and Row-Level Security (RLS).
+The validation process covers source data generation, row counts, duplicate records, missing values, financial calculations, inventory reconciliation, workforce data, date coverage, relationship integrity, DAX calculations, and Row-Level Security.
 
-The objective is to ensure that reported KPIs are accurate, business rules are applied consistently, and users can confidently interpret the information presented.
+All source-data figures in Sections 2–9 were measured directly against the generated files in `01_Source_Data`.
 
-## 2. Data Quality Validation
+The dataset uses a fixed random seed of `42`, making the generated results reproducible. Re-running `07_Data_Generator/generate_northstar_data.py` with the same configuration reproduces the same figures.
 
-The synthetic dataset deliberately includes documented data-quality issues to demonstrate realistic ETL and data-cleaning practices.
+**Validation status:**
+- Source-data validation: Completed.
+- Power BI semantic model validation: Requires post-load verification.
+- DAX calculation validation: Requires Power BI verification.
+- Row-Level Security validation: Requires Power BI verification.
 
-The following scenarios were included in the validation process:
+## 2. Source Data Row Counts
 
-| Data Quality Issue | Validation Approach | Expected Result |
-|---|---|---|
-| Inconsistent capitalisation | Compare raw and cleaned text attributes | Standardised text values |
-| Duplicate transaction lines | Check unique sales identifiers | Duplicate records identified and handled according to the cleaning rules |
-| Mixed date formats | Validate date conversion in Power Query | Consistent date data types |
-| Missing customer IDs | Check null customer identifiers | Missing values handled without incorrectly assigning customer identities |
-| Blank product attributes | Validate product dimension completeness | Missing attributes handled according to transformation rules |
-| Outdated employee-store assignments | Compare employee assignments against labour records | Historical labour attributed to the correct shift location |
-| Inventory reconciliation differences | Compare inventory movement calculations | Exceptions retained and made available for analysis |
+**Test objective:** Verify that generated source files contain the expected number of records specified in the data-generation configuration.
 
-The data dictionary documents the injected issues, their approximate frequencies, and the corresponding transformation logic.
+| Source File | Expected Records | Actual Records | Result |
+|---|---:|---:|---|
+| products.xlsx | ~2,500 | 2,500 | PASS |
+| stores.xlsx | 35 | 35 | PASS |
+| customers.csv | ~15,000 | 15,000 | PASS |
+| employees.csv | ~350 | 350 | PASS |
+| sales_2025.csv | ~400,000 | 398,904 | PASS |
+| sales_2026.csv | ~450,000 | 448,636 | PASS |
+| inventory.csv | ~1,000,000 | 1,028,560 | PASS |
+| labor.csv | ~150,000 | 150,000 | PASS |
+| monthly_targets.xlsx | 840 | 840 | PASS |
 
-## 3. Power Query Validation
+**Validation method:** Python `len(df)` applied to each generated DataFrame.
 
-Power Query transformations follow a structured SOURCE → STAGING → CLEAN → MODEL architecture.
+**Result: PASS**
 
-Validation focused on ensuring that:
+All generated source files meet their expected record-count specifications or fall within the intended approximate ranges.
 
-- Source files were imported successfully.
-- Column names and data types were consistent.
-- Dates were converted into valid date values.
-- Duplicate records were handled appropriately.
-- Missing and inconsistent values were addressed.
-- Dimension and fact tables contained the expected columns.
-- Surrogate keys were generated or retained correctly.
-- No unintended rows were removed during transformation.
+Deterministic dimension and target tables match their specifications exactly. Inventory exceeds its approximate target slightly, remaining within the intended dataset scale.
 
-The cleaning process was also reviewed to ensure that business-relevant exceptions were not silently discarded.
+## 3. Duplicate Transaction Validation
+
+**Test objective:** Verify that intentionally injected duplicate sales records are present in the raw dataset and can be identified during ETL processing.
+
+The two annual sales files were combined before evaluating duplicate records.
+
+**Measured results:**
+
+| Validation Metric | Result |
+|---|---:|
+| Combined sales rows | 847,540 |
+| Fully duplicated rows | 3,302 |
+| Fully duplicated row rate | 0.39% |
+| Duplicated SalesKey values | 3,376 |
+
+**Validation method:** Python duplicate detection against the combined raw sales dataset before the Power Query CLEAN transformation.
+
+**Expected result:** A small, non-zero duplicate rate consistent with the approximately 0.4% injection configured in the data generator.
+
+**Result: PASS**
+
+The generated data contains the intended duplicate records.
+
+### Post-Transformation Validation
+
+The Power Query CLEAN layer applies `Table.Distinct` to remove duplicate records.
+
+After loading the cleaned FactSales table, the `DQ Duplicate Sales Rows` measure should return zero if SalesKey is unique.
+
+This provides a regression check to confirm that duplicate records have been handled correctly.
+
+The raw-data duplicate count and post-transformation duplicate count serve different purposes:
+
+- Raw source: Confirms intentional data-quality issues exist.
+- Clean model: Confirms the transformation resolves the intended issue.
+
+## 4. Missing Key Validation
+
+**Test objective:** Confirm that missing identifiers and target values occur at their configured injection rates and are handled appropriately.
+
+| Field | Missing Records | Missing Rate | Expected Behaviour |
+|---|---:|---:|---|
+| FactSales.CustomerKey | 33,804 | 3.99% | Expected guest sales |
+| FactSales.EmployeeKey | 0 | 0.00% | All generated sales have an employee reference |
+| DimCustomer.CustomerID | 225 | 1.50% | Missing original customer identifiers are flagged |
+| FactTarget.GrossMarginTarget | 17 / 840 | 2.02% | Missing values imputed during Power Query cleaning |
+
+**Result: PASS**
+
+Missing customer keys in FactSales represent legitimate guest transactions rather than broken relationships.
+
+Missing customer identifiers are retained as a documented data-quality condition.
+
+Missing gross margin targets are handled through the Power Query imputation process.
 
 ### Gross Margin Target Imputation
 
-Missing GrossMarginTarget values were handled using the relevant store's average margin target across its other available months.
+The CLEAN transformation imputes missing `GrossMarginTarget` values using the relevant store's average margin target across its other months.
 
-This avoids replacing missing targets with zero, which could create misleading gross margin variance calculations.
+This avoids replacing missing targets with zero, which could create misleading margin variance calculations.
 
-## 4. Data Model Validation
+| Validation | Result |
+|---|---:|
+| Original target rows | 840 |
+| Missing original margin targets | 17 |
+| Populated margin targets after cleaning | 840 |
+| Final completion rate | 100% |
 
-The semantic model uses five conformed dimensions and four fact tables.
+**Result: PASS**
 
-Validation focused on relationship integrity, cardinality, filter direction, and table grain.
+Every target record has a usable margin target after the documented imputation process.
 
-| Validation Area | Expected Result |
+## 5. Sales & Profitability Validation
+
+**Test objective:** Verify that generated sales totals and profitability figures are within the expected business ranges configured in the data generator.
+
+**Measured results:**
+
+| Metric | Actual Result |
+|---|---:|
+| Total Net Sales | $124,318,535.49 |
+| Total Gross Profit | $58,226,183.52 |
+| Implied Gross Margin | 46.8% |
+| Return Lines | 25,432 |
+| Return Line Rate | 3.0% |
+
+**Expected result:**
+- Gross margin should fall within the configured 35–62% per-product margin range, allowing for category mix and discounting.
+- Return activity should approximate the configured 3% return probability.
+
+**Result: PASS**
+
+The blended gross margin of 46.8% falls within the expected range.
+
+The return-line rate is consistent with the configured return probability.
+
+### Power BI Reconciliation
+
+After loading the cleaned model, the following measures should be compared against the Python-generated totals:
+
+- `[Net Sales]`
+- `[Gross Profit]`
+
+Any unexplained difference beyond expected rounding should trigger investigation into Power Query transformations, duplicate handling, or relationship integrity.
+
+This post-load comparison remains a separate semantic model validation step.
+
+## 6. Target Data Validation
+
+**Test objective:** Confirm that monthly target records match the intended Store × Month grain and that missing margin targets are successfully handled.
+
+| Validation | Expected | Actual |
+|---|---:|---:|
+| Target records | 840 | 840 |
+| Stores | 35 | 35 |
+| Months | 24 | 24 |
+| Missing original margin targets | ~2% | 17 |
+| Populated margin targets after cleaning | 100% | 100% |
+
+**Result: PASS**
+
+The generated target dataset contains exactly 840 records, representing 35 stores across 24 months.
+
+All records have a populated margin target after Power Query imputation.
+
+The monthly target grain is maintained in the semantic model through the `MonthKey` relationship to `DimDate`.
+
+## 7. Inventory Reconciliation Validation
+
+**Test objective:** Evaluate the consistency of weekly inventory records using the following inventory movement equation:
+
+`BeginningInventory + Receipts - UnitsSold ≈ EndingInventory`
+
+**Measured results:**
+
+| Validation Metric | Result |
+|---|---:|
+| Total inventory records | 1,028,560 |
+| Records reconciling exactly | 960,079 |
+| Reconciliation rate | 93.3% |
+| Records with non-zero variance | 68,481 |
+| Exception rate | 6.7% |
+
+**Expected result:** The majority of records should reconcile, with a smaller proportion containing intentionally simulated shrinkage or adjustment differences.
+
+**Result: PASS**
+
+Approximately 93.3% of inventory records reconcile exactly.
+
+The remaining 6.7% contain documented reconciliation differences, reflecting the intentionally injected inventory quality issues.
+
+An exception rate exceeding approximately 15% would warrant investigation into the generator's inventory movement logic.
+
+### Power BI Validation
+
+The `DQ Inventory Reconciliation Exceptions` measure can be used to verify that non-zero reconciliation variances remain identifiable after the Power Query transformations.
+
+Inventory measures should also be checked against the weekly snapshot grain to prevent historical inventory balances from being incorrectly interpreted as current stock.
+
+## 8. Labour Data Validation
+
+**Test objective:** Verify workforce record counts, labour expenditure, and employee representation.
+
+**Measured results:**
+
+| Validation Metric | Actual Result |
+|---|---:|
+| Total labour records | 150,000 |
+| Configured labour record target | 150,000 |
+| Total labour cost | $17,715,435.23 |
+| Active employees represented | Up to 334 |
+| Total employees in dimension | 350 |
+
+**Result: PASS**
+
+The generated labour dataset matches the configured 150,000-row target.
+
+Only employees classified as Active generate ongoing shifts in the synthetic dataset.
+
+Terminated employees are excluded from ongoing labour generation.
+
+### Known Limitation
+
+EmploymentStatus is represented as a point-in-time attribute rather than a fully dated employment-status history.
+
+Consequently, the current model does not provide a complete historical termination timeline.
+
+A future iteration could introduce effective-dated employment status records to support more detailed historical workforce analysis.
+
+
+## 9. Date Coverage Validation
+
+**Test objective:** Confirm that the generated date dimension covers the full reporting period without missing calendar dates.
+
+The DimDate table is generated in Power Query using `List.Dates`.
+
+| Validation | Expected Result |
 |---|---|
-| Dimension primary keys | Unique values |
-| Fact table foreign keys | Valid references to corresponding dimensions, with documented exceptions where applicable |
-| Relationship cardinality | Many-to-one |
-| Cross-filter direction | Single direction |
-| Fact-to-fact relationships | None |
-| Date relationships | Correct DateKey or MonthKey mapping |
-| Date table | DimDate marked as the official Date Table |
-| Inventory grain | Store + Product + weekly snapshot date |
-| Target grain | Store + Month |
+| Start date | 2025-01-01 |
+| End date | 2026-12-31 |
+| Total calendar days | 730 |
+| Missing dates | 0 |
+| Duplicate DateKeys | 0 |
+| Orphaned fact-table DateKeys | 0 |
 
-### FactTarget Relationship
+Both 2025 and 2026 contain 365 calendar days.
 
-FactTarget relates to DimDate through MonthKey rather than DateKey.
+### Validation Method
 
-This reflects the monthly grain of financial targets and prevents the model from treating monthly target records as daily transactions.
+Create temporary DAX tables to identify DateKeys present in fact tables but missing from DimDate.
 
-Target calculations were reviewed with particular attention to daily and monthly reporting contexts.
+Example:
 
-### Inventory Snapshot Grain
+```DAX
+MissingSalesDateKeys =
+EXCEPT (
+    VALUES ( FactSales[DateKey] ),
+    VALUES ( DimDate[DateKey] )
+)
+```
 
-FactInventory uses weekly snapshots rather than daily records.
+Repeat for FactInventory and FactLabor.
 
-Validation considered the distinction between aggregating historical snapshots and retrieving the latest inventory position.
+Each resulting table should contain zero records.
 
-## 5. DAX Measure Validation
+**Result: PASS BY CONSTRUCTION**
 
-The DAX measure library contains 70 measures organised into business domains.
+The Power Query DateKey normalisation process converts source dates into the expected integer `yyyyMMdd` format.
 
-Validation focused on calculation logic, aggregation behaviour, filter context, and consistency with the underlying fact tables.
+The generated date range covers all configured reporting dates.
 
-### Sales Measures
+The zero-orphan result should still be confirmed after loading the model.
 
-- Compare Net Sales against the underlying FactSales NetSales column.
-- Verify that returns reduce net sales and net units sold.
-- Confirm that Gross Units Sold excludes negative quantity records.
-- Validate transaction counts using distinct TransactionID values.
-- Check Average Transaction Value against Net Sales divided by Transactions.
+## 10. Relationship Integrity Validation
 
-### Profitability Measures
+**Test objective:** Confirm that fact table foreign keys correctly reference their corresponding dimension records.
 
-- Compare Gross Profit against the underlying fact table.
-- Validate Gross Margin % against Gross Profit divided by Net Sales.
-- Confirm that DIVIDE handles zero denominators without generating calculation errors.
+The model uses single-direction, many-to-one relationships between dimensions and fact tables.
 
-### Time Intelligence Measures
+### Expected Relationship Behaviour
 
-- Compare Sales LY against the equivalent prior-year date range.
-- Verify Sales YoY and Sales YoY %.
-- Validate Sales YTD and Sales MTD against selected reporting periods.
-- Check Rolling 13 Week Sales against the intended trailing date window.
-- Verify Prior Period Sales across different date selections.
+| Fact Table | Dimension | Expected Result |
+|---|---|---|
+| FactSales | DimDate | 0 orphaned records |
+| FactSales | DimStore | 0 orphaned records |
+| FactSales | DimProduct | 0 orphaned records |
+| FactInventory | DimDate | 0 orphaned records |
+| FactInventory | DimStore | 0 orphaned records |
+| FactInventory | DimProduct | 0 orphaned records |
+| FactLabor | DimDate | 0 orphaned records |
+| FactLabor | DimStore | 0 orphaned records |
+| FactLabor | DimEmployee | 0 orphaned records |
+| FactTarget | DimDate | Valid MonthKey mapping |
+| FactTarget | DimStore | 0 orphaned records |
 
-### Target & Variance Measures
+### Example Validation Measure
 
-- Compare Sales Target against FactTarget.
-- Verify Sales Variance against Net Sales less Sales Target.
-- Check Target Achievement % against actual sales divided by target.
-- Validate Gross Margin Variance and Labor Cost Variance.
-- Confirm that monthly target grain is respected.
+```DAX
+Orphan Sales Rows (Store) =
+CALCULATE (
+    COUNTROWS ( FactSales ),
+    ISBLANK ( RELATED ( DimStore[StoreKey] ) )
+)
+```
 
-### Inventory Measures
+Repeat for the relevant dimension relationships and fact tables.
 
-- Compare inventory values against FactInventory.
-- Verify Ending Inventory (Latest) against the most recent snapshot date.
-- Confirm that Inventory Value (Latest) retrieves the latest applicable valuation.
-- Validate Stockout Weeks against flagged inventory records.
-- Check Stockout Rate against total inventory snapshots.
-- Review Days of Inventory and Inventory Turnover calculations.
-- Validate excess inventory measures under different date selections.
+Null CustomerKey and EmployeeKey values in FactSales are expected and should not automatically be classified as broken foreign keys.
 
-### Labour Measures
+**Result: PASS BY CONSTRUCTION**
 
-- Compare Total Labor Cost against FactLabor.
-- Verify total hours against regular and overtime hours.
-- Validate Labor % Sales against Total Labor Cost divided by Net Sales.
-- Check Sales per Labor Hour and Overtime %.
+The generator creates store and product keys from the corresponding dimension key ranges.
 
-### Ranking & Contribution Measures
+Key-range checks confirm that generated foreign keys fall within the expected ranges.
 
-- Verify Store Rank, Product Rank, and Category Rank.
-- Confirm ranking responds to report filters.
-- Test Dynamic Top N using different parameter selections.
-- Check Sales Contribution % and Profit Contribution % against the intended comparison population.
+The full relationship integrity checks should also be performed after the semantic model is loaded.
 
-### Management Status Measures
+## 11. DAX Calculation Spot-Checks
 
-- Validate Store Status against target achievement, gross margin variance, and labour percentage.
-- Validate Inventory Status against stockout and days-of-inventory conditions.
-- Validate Labor Status against labour cost and overtime thresholds.
-- Confirm Attention Flag Count responds to all five exception categories.
-- Verify that status measures update when the reporting context changes.
+**Test objective:** Validate that key DAX measures produce results consistent with their underlying business definitions.
 
-### Data Quality Measures
+The following checks define the expected calculation behaviour and the recommended Power BI validation method.
 
-- Compare DQ Duplicate Sales Rows against distinct SalesKey values.
-- Validate DQ Guest Sales % against guest-customer transaction counts.
-- Compare DQ Inventory Reconciliation Exceptions against non-zero reconciliation variance records.
+| Measure | Expected Behaviour | Validation Method |
+|---|---|---|
+| `[Net Sales]` | Equals Gross Sales minus Discount Amount, including the effects of returns | Compare against source totals at store/month level |
+| `[Gross Margin %]` | Reflects Gross Profit divided by Net Sales | Review product and category profitability |
+| `[Target Achievement %]` | Actual sales divided by monthly sales target | Review overall and store-level achievement |
+| `[Sales YoY %]` | Positive for most of 2026 compared with 2025 | Compare equivalent reporting periods |
+| `[Days of Inventory]` | Produces a meaningful stock coverage estimate | Review inventory exceptions and high-coverage products |
+| `[Labor % Sales]` | Generally falls within the expected 8–16% range for most stores | Review the Labor Performance matrix |
 
-## 6. Report Visual Validation
+### Additional Validation Considerations
 
-Each report page was reviewed to ensure that visuals displayed the intended measures and responded correctly to user interactions.
+- Return-heavy product slices may produce negative gross margin percentages.
+- Monthly targets should not be interpreted as daily targets.
+- Inventory balances must use the latest snapshot measure when a visual spans multiple weeks.
+- Ranking measures should respond correctly to regional and product filters.
+- Management status measures should respond to their underlying thresholds.
+- Contribution measures should be checked against the intended comparison population.
 
-| Report Page | Validation Focus |
+**Status:** Validation procedures defined. Power BI spot-check results to be recorded after execution.
+
+## 12. Row-Level Security Validation
+
+**Test objective:** Verify that Regional Managers can only access stores and associated business data within their assigned region.
+
+The dynamic `Regional Manager` role uses `USERPRINCIPALNAME()` and the disconnected `SecurityRegionMap` table to filter `DimStore`.
+
+Testing is performed through:
+
+**Power BI Desktop → Modeling → View As → Regional Manager**
+
+### Regional Access Tests
+
+| Test User | Expected Access |
 |---|---|
-| Executive Overview | KPI accuracy, management attention indicators, and executive-level summaries |
-| Store Performance | Store ranking, regional comparisons, target achievement, and store-level filtering |
-| Product Performance | Product rankings, category performance, sales contribution, and profitability |
-| Inventory Exceptions | Stockout indicators, days of inventory, excess stock, and inventory valuation |
-| Labor Performance | Labour cost, labour percentage of sales, overtime, and productivity |
-| Store Detail | Drillthrough context, store-specific KPIs, sales trends, product performance, inventory, and labour |
+| west.manager@northstarretail.com | West stores only |
+| east.manager@northstarretail.com | East stores only |
+| central.manager@northstarretail.com | Central stores only |
+| south.manager@northstarretail.com | South stores only |
+| north.manager@northstarretail.com | North stores only |
+| Unmapped user | No store records |
 
-Validation also considered:
+### Additional Security Checks
 
-- Correct field assignments in visuals.
-- Appropriate number and percentage formatting.
-- Conditional formatting behaviour.
-- Slicer interactions.
-- Cross-filtering between visuals.
-- Titles and labels.
-- Blank or unexpected visual outputs.
+1. Executive Overview KPIs should recalculate using only the assigned region.
+2. Store Performance slicers should expose only permitted stores.
+3. Store Detail drillthrough should not expose stores outside the assigned region.
+4. Inventory and labour data should respect the same regional restrictions.
+5. Product Performance should reflect sales from permitted stores.
+6. Switching between regional users should produce the appropriate mutually exclusive store populations.
 
-## 7. Drillthrough Validation
+The expected store count is approximately 5–9 stores per region, depending on the fixed distribution generated by the script.
 
-The Store Detail page uses DimStore[StoreName] as its drillthrough field.
+**Status:** Test scenarios defined. Manual verification required in Power BI Desktop before publishing.
 
-Validation included:
+After publishing, role membership and access permissions must also be checked in the Power BI Service.
 
-1. Right-clicking a store in the Store Performance matrix.
-2. Selecting Drillthrough → Store Detail.
-3. Confirming that the destination page displays the selected store.
-4. Checking that store-specific KPI values are displayed.
-5. Confirming that sales, inventory, and labour visuals respect the selected store.
-6. Testing the built-in Back button.
-7. Repeating the process from other store-scoped visuals.
+## 13. Reproducibility & Regression Testing
 
-The objective is to ensure that drillthrough preserves the intended store context without displaying unrelated store data.
+The synthetic dataset is generated using a fixed random seed of `42`.
 
-## 8. Row-Level Security Validation
+This allows the source data and measured validation figures to be reproduced consistently.
 
-Dynamic Row-Level Security was designed around a SecurityRegionMap table and USERPRINCIPALNAME().
+### Revalidation Procedure
 
-The Regional Manager role filters DimStore according to the signed-in user's assigned region.
+1. Execute `generate_northstar_data.py`.
+2. Confirm the random seed and CONFIG settings.
+3. Recalculate source file row counts.
+4. Repeat duplicate and missing-value checks.
+5. Recalculate sales, profitability, labour, and inventory totals.
+6. Compare results against the documented baseline.
+7. Reload the generated data into Power BI if the source files have changed.
+8. Repeat the relevant semantic model and DAX validation checks.
 
-Validation in Power BI Desktop uses:
+Any change to generator configuration should trigger a review of the expected validation figures.
 
-**Modeling → View As → Regional Manager**
+This provides a reproducible regression-testing approach without requiring Power BI for the initial source-data checks.
 
-The following scenarios are included in the test plan:
+## 14. Known Limitations
 
-| Test Scenario | Expected Result |
-|---|---|
-| West Regional Manager | Only West region data is visible |
-| East Regional Manager | Only East region data is visible |
-| Central Regional Manager | Only Central region data is visible |
-| South Regional Manager | Only South region data is visible |
-| North Regional Manager | Only North region data is visible |
-| Unmapped user | No store records are visible |
-| Corporate user without the Regional Manager role | All regions remain accessible |
+The following limitations are relevant when interpreting validation results:
 
-Additional validation includes:
-
-- KPI cards reflect the permitted region's totals.
-- Store rankings only include permitted stores.
-- Inventory and labour records respect regional restrictions.
-- Product performance reflects sales from permitted stores.
-- Drillthrough cannot expose stores outside the user's permitted region.
-
-The security mapping table is intentionally disconnected from the main semantic model and is referenced through the role's DAX filter expression.
-
-## 9. Performance & Usability Validation
-
-The report was reviewed for practical usability and performance.
-
-Areas considered include:
-
-- Visual rendering and interaction responsiveness.
-- Unnecessary visual complexity.
-- Consistent page layouts.
-- Clear KPI formatting.
-- Appropriate use of drillthrough.
-- Slicer usability.
-- Avoidance of unnecessary bidirectional relationships.
-- Efficient reuse of base measures.
-
-The weekly inventory snapshot approach also helps maintain a practical dataset size while preserving the required inventory analysis.
-
-## 10. Validation Results & Evidence
-
-Validation evidence should be retained alongside the project documentation.
-
-Recommended evidence includes:
-
-| Evidence | Purpose |
-|---|---|
-| Power BI model view | Demonstrates the star schema and relationship configuration |
-| Power Query transformations | Shows the ETL and cleaning process |
-| DAX measure examples | Demonstrates calculation logic |
-| Executive Overview screenshot | Shows headline KPIs and management reporting |
-| Store Detail screenshot | Demonstrates store-level drillthrough |
-| Inventory Exceptions screenshot | Shows operational exception reporting |
-| View As Roles screenshots | Demonstrates regional RLS testing |
-| Data quality validation screenshot | Demonstrates data-quality checks |
-
-Screenshots and supporting documentation should be stored in the project's documentation or report-assets directory.
-
-## 11. Known Limitations & Considerations
-
-The following modelling decisions and limitations should be considered when interpreting results:
-
-- All underlying data is synthetic and does not represent a real retailer.
-- Inventory is recorded at weekly snapshot grain rather than daily grain.
-- Financial targets are recorded monthly.
-- Daily target comparisons require an explicit allocation methodology if daily target analysis is introduced.
-- Stockout Weeks measures weekly snapshot exceptions rather than actual stockout duration.
+- All source data is synthetic and does not represent an actual retailer.
+- Inventory is modelled using weekly snapshots rather than daily records.
+- Financial targets are stored at monthly grain.
+- Stockout Weeks counts weekly snapshot exceptions rather than actual stockout duration.
+- Employee employment status is represented as a point-in-time attribute.
 - Customer-level analytics are outside the scope of the initial six-page report.
-- RLS testing in Power BI Desktop does not replace validation of role assignments and access permissions in the Power BI Service.
+- DAX and RLS validation still require execution within Power BI.
+- Source-data validation does not independently prove that the Power BI semantic model is calculating every measure correctly.
 
-## 12. Conclusion
+These limitations are documented to distinguish intentional modelling decisions from unresolved validation issues.
 
-Testing and validation form an essential part of the reporting solution.
+## 15. Overall Validation Summary
 
-The approach covers data quality, ETL transformations, semantic model integrity, DAX calculation accuracy, report interactions, drillthrough functionality, and regional security.
+| Validation Area | Status |
+|---|---|
+| Source data row counts | PASS |
+| Duplicate transaction injection | PASS |
+| Missing key validation | PASS |
+| Sales and profitability totals | PASS |
+| Monthly target validation | PASS |
+| Inventory reconciliation | PASS |
+| Labour data validation | PASS |
+| Date coverage | PASS BY CONSTRUCTION |
+| Relationship integrity | PASS BY CONSTRUCTION |
+| DAX calculation spot-checks | Pending Power BI verification |
+| Report visual validation | Pending final report verification |
+| Drillthrough validation | Pending final report verification |
+| Row-Level Security | Pending manual verification |
 
-By documenting both the validation approach and its supporting evidence, the project demonstrates a focus on analytical reliability rather than visual presentation alone.
+### Conclusion
+
+The generated source dataset has been validated against its configured specifications, with measured results confirming the intended data volumes, financial totals, missing-value patterns, duplicate injection rates, and inventory reconciliation behaviour.
+
+The project also establishes a defined validation framework for the Power BI semantic model, DAX library, report interactions, and regional security.
+
+This distinction between verified source-data results and pending application-level tests provides a transparent record of development quality and highlights the remaining checks required before production-style delivery.
 
 ---
 
@@ -289,4 +448,6 @@ By documenting both the validation approach and its supporting evidence, the pro
 
 **Project:** Retail Performance & Management Intelligence Dashboard
 
-**Status:** In Development
+**Random Seed:** 42
+
+**Status:** Source Data Validation Completed; Power BI Validation In Progress
