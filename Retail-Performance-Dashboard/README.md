@@ -2,6 +2,10 @@
 
 **End-to-End Business Intelligence | Microsoft Power BI | DAX | Power Query | Data Modelling**
 
+## Download the Report
+
+[Download the Power BI file (.pbix)](https://github.com/dareyup/Data-Viz/releases/download/store-sales-v1.0/StoreSalesProj.pbix)
+
 ---
 
 ## Project Overview
