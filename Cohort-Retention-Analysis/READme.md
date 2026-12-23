@@ -160,22 +160,6 @@ The solution helps management:
 
 ---
 
-## Repository Structure
-
-```text
-Cohort-Retention/
-│
-├── 01_Source_Data/
-├── 02_Power_Query/
-├── 03_DAX/
-├── 04_Model/
-├── 05_Report/            Blueprint, theme and Power BI project
-├── 06_Documentation/
-├── 07_Data_Generator/
-├── 08_Portfolio/         Case study, executive brief, screenshots
-└── README.md
-```
-
 To open the report, use `05_Report/pbip/CohortRetention.pbip`, set the `DataFolder` parameter to your `01_Source_Data\` path and refresh.
 
 ---
